@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control X — Policies</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --cyan: #00e5ff;
+    --cyan-dim: rgba(0,229,255,0.08);
+    --text: #e2e2f0;
+    --muted: #6b6b8a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: var(--cyan);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links a:hover {
+    color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(0,229,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,229,255,0.25);
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* QUICK NAV */
+  .quick-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quick-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    transition: all 0.2s;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  .quick-nav a:hover {
+    color: var(--cyan);
+    border-color: rgba(0,229,255,0.3);
+    background: var(--cyan-dim);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  /* SECTION */
+  .policy-section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    opacity: 0.6;
+    min-width: 24px;
+  }
+
+  .section-header h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .section-icon {
+    margin-left: auto;
+    font-size: 1.2rem;
+    opacity: 0.5;
+  }
+
+  /* SUBSECTION */
+  .subsection {
+    margin-bottom: 1.8rem;
+  }
+
+  .subsection h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .subsection p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  ul.policy-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.policy-list li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative;
+    line-height: 1.8;
+  }
+
+  ul.policy-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    opacity: 0.6;
+  }
+
+  /* INFO CARD */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.2rem 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .info-card strong {
+    color: var(--text);
+  }
+
+  /* TABLE */
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+  }
+
+  .plan-table th {
+    text-align: left;
+    padding: 0.6rem 1rem;
+    color: var(--cyan);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .plan-table td {
+    padding: 0.7rem 1rem;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(30,30,46,0.5);
+  }
+
+  .plan-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* CONTACT CARD */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .contact-card h3 {
+    font-family: 'Space Mono', monospace;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .contact-card p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    background: var(--cyan);
+    color: #000;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+
+  .contact-btn:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  footer a {
+    color: var(--cyan);
+    text-decoration: none;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://controlx-website1.vercel.app" class="nav-logo">Control X</a>
+  <ul class="nav-links">
+    <li><a href="#terms">Terms</a></li>
+    <li><a href="#refund">Refund</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Legal & Policies</div>
+  <h1>Our Policies</h1>
+  <p>Last updated: April 2026 &nbsp;·&nbsp; Effective immediately</p>
+</div>
+
+<div class="quick-nav">
+  <a href="#terms">Terms of Service</a>
+  <a href="#refund">Refund & Cancellation</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#shipping">Shipping Policy</a>
+</div>
+
+<main>
+
+  <!-- ── TERMS OF SERVICE ─────────────────────────────── -->
+  <section class="policy-section" id="terms">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Terms of Service</h2>
+      <span class="section-icon">📄</span>
+    </div>
+
+    <div class="subsection">
+      <h3>Acceptance</h3>
+      <p>By accessing or using Control X services via our Telegram bot or website, you agree to be bound by these Terms of Service. If you do not agree, please discontinue use immediately.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Service Description</h3>
+      <p>Control X provides a digital utility and device management service accessible through Telegram. Features vary by plan and are intended for legitimate personal device administration use only.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Plans & Pricing</h3>
+      <table class="plan-table">
+        <tr>
+          <th>Plan</th>
+          <th>Price</th>
+          <th>Duration</th>
+          <th>Access Level</th>
+        </tr>
+        <tr><td>🟢 Free</td><td>₹0</td><td>Lifetime</td><td>Limited access</td></tr>
+        <tr><td>🟡 Trial</td><td>₹0</td><td>3 days</td><td>Extended access</td></tr>
+        <tr><td>🔵 Basic</td><td>₹199</td><td>30 days</td><td>Full access</td></tr>
+        <tr><td>🟣 Pro</td><td>₹299</td><td>30 days</td><td>Priority access</td></tr>
+      </table>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem;">Feature availability and usage limits are managed internally and may change over time.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Acceptable Use</h3>
+      <ul class="policy-list">
+        <li>You may only manage devices you own or have explicit permission to administer</li>
+        <li>Services must not be used for unauthorized access or misuse of any kind</li>
+        <li>Attempting to abuse quotas, reverse-engineer, or circumvent plan limits is prohibited</li>
+        <li>Commercial resale of our services is not permitted without written permission</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <h3>Legal Responsibility</h3>
+      <p>Users are solely responsible for ensuring lawful use of the service. Control X does not promote or support unauthorized access or misuse of any device.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Termination</h3>
+      <p>We reserve the right to suspend or terminate accounts that violate these terms without prior notice. Unused paid plan time is non-refundable in case of policy violations.</p>
+    </div>
+
+    <div class="info-card">
+      <strong>Disclaimer:</strong> Control X is provided "as-is." We are not liable for any indirect, incidental, or consequential damages arising from use of our service.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── REFUND & CANCELLATION ────────────────────────── -->
+  <section class="policy-section" id="refund">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Refund & Cancellation Policy</h2>
+      <span class="section-icon">💳</span>
+    </div>
+
+    <div class="subsection">
+      <h3>Subscription Cancellation</h3>
+      <p>You may cancel your subscription at any time. Cancellation stops future renewals but does not immediately terminate your current active plan period.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Refund Eligibility</h3>
+      <ul class="policy-list">
+        <li><strong style="color:var(--text)">Within 24 hours of purchase:</strong> Full refund if the service was not accessed or used beyond initial activation</li>
+        <li><strong style="color:var(--text)">After 24 hours or service usage:</strong> No refunds for partially used subscription periods. Refunds are not applicable once the service has been accessed or used beyond initial activation.</li>
+        <li><strong style="color:var(--text)">Technical failure:</strong> Full refund if service was completely unavailable for more than 48 continuous hours</li>
+        <li><strong style="color:var(--text)">Duplicate payment:</strong> Full refund processed within 5-7 business days</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <h3>Non-Refundable Cases</h3>
+      <ul class="policy-list">
+        <li>Change of mind after accessing or using the service</li>
+        <li>Account suspension due to policy violations</li>
+        <li>Free trial plan (no payment involved)</li>
+        <li>Partial month usage after cancellation</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <h3>Refund Process</h3>
+      <p>To request a refund, contact us on Telegram at <strong style="color:var(--text)">@mycontrolx_bot</strong> with your payment details and reason. Refunds are processed within <strong style="color:var(--text)">5–7 business days</strong> to the original payment method.</p>
+    </div>
+
+    <div class="info-card">
+      <strong>Note:</strong> All payments are processed securely. We do not store your payment card details on our servers.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── PRIVACY POLICY ───────────────────────────────── -->
+  <section class="policy-section" id="privacy">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Privacy Policy</h2>
+      <span class="section-icon">🔒</span>
+    </div>
+
+    <div class="subsection">
+      <h3>Data We Collect</h3>
+      <ul class="policy-list">
+        <li>Telegram User ID and username (for account management)</li>
+        <li>Plan and subscription information</li>
+        <li>Service usage logs (for quota enforcement and service improvement)</li>
+        <li>Payment reference numbers (not card/bank details)</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <h3>How We Use Your Data</h3>
+      <ul class="policy-list">
+        <li>To provide and manage your subscription plan</li>
+        <li>To enforce fair usage policies</li>
+        <li>To process and verify payments</li>
+        <li>To send service notifications via Telegram</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <h3>Data Storage & Security</h3>
+      <p>User data is stored securely using industry-standard practices. We never sell or share your personal data with third parties for marketing purposes.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Data Deletion</h3>
+      <p>You may request deletion of your account data at any time by contacting us. Data is permanently deleted within 30 days of request.</p>
+    </div>
+
+    <div class="info-card">
+      <strong>Cookies:</strong> Our website uses no tracking cookies. We only use essential session data for functionality.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SHIPPING POLICY ──────────────────────────────── -->
+  <section class="policy-section" id="shipping">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Shipping & Delivery Policy</h2>
+      <span class="section-icon">📦</span>
+    </div>
+
+    <div class="subsection">
+      <h3>Digital Service — No Physical Shipping</h3>
+      <p>Control X is a fully digital service delivered via Telegram bot. There are no physical products, no physical shipping, and no delivery charges of any kind. No physical product is shipped.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Plan Activation</h3>
+      <p>Upon successful payment verification, your plan is activated instantly (or within 1–2 hours for manual UPI payments). You will receive a confirmation message on Telegram.</p>
+    </div>
+
+    <div class="info-card">
+      <strong>Instant Delivery:</strong> All plans are delivered digitally via Telegram. No waiting, no shipping address required.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── CONTACT ───────────────────────────────────────── -->
+  <section class="policy-section" id="contact">
+    <div class="contact-card">
+      <h3>Questions about our policies?</h3>
+      <p>Reach out to us directly on Telegram — we respond instantly.</p>
+      <a href="https://t.me/mycontrolx_bot" class="contact-btn">@mycontrolx_bot</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Control X &nbsp;·&nbsp; <a href="https://controlx-website1.vercel.app">Home</a> &nbsp;·&nbsp; <a href="#terms">Terms</a> &nbsp;·&nbsp; <a href="#refund">Refund</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a></p>
+</footer>
+
+</body>
+</html>
